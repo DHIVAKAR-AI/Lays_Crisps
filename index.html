@@ -40,13 +40,6 @@
 
   <style>
     /* Custom subtle animations and sunburst hero accent */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-10px) rotate(2deg); }
-    }
-    .animate-float-slow {
-      animation: floatSlow 4.5s ease-in-out infinite;
-    }
     .sunburst-bg {
       background: radial-gradient(circle at 75% 30%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 209, 0, 0) 55%),
                   linear-gradient(135deg, #FFD100 0%, #F5B800 60%, #EAB308 100%);
@@ -135,48 +128,54 @@
 
   <!-- Hero Section -->
   <section class="relative sunburst-bg border-b-4 border-lays-red overflow-hidden">
-    <!-- Hero Headline & Action Block Placed Cleanly Above the Slider -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-8">
-      <div class="max-w-3xl mx-auto text-center space-y-5">
-        <div class="inline-flex items-center gap-2 bg-white/95 text-lays-dark font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-sm">
-          <span class="w-2.5 h-2.5 rounded-full bg-lays-red"></span>
-          <span>100% Real Potatoes • Golden Crunch Every Time</span>
+    <!-- Hero Headline & Action Block: Compact Horizontal Bar Above the Slider -->
+    <div class="relative z-10 max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 sm:pt-5 sm:pb-4">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 xl:gap-5">
+        <!-- Left: Badge, Headline & Description -->
+        <div class="flex-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            <h1 class="font-display font-bold text-xl sm:text-2xl text-lays-dark leading-tight tracking-tight">
+              Big Flavor Starts With <span class="text-lays-red underline decoration-white decoration-2 underline-offset-4">One Crisp</span>.
+            </h1>
+            <div class="inline-flex items-center gap-1.5 bg-white/95 text-lays-dark font-bold text-[11px] px-2.5 py-0.5 rounded-full shadow-sm whitespace-nowrap">
+              <span class="w-2 h-2 rounded-full bg-lays-red"></span>
+              <span>100% Real Potatoes • Golden Crunch Every Time</span>
+            </div>
+          </div>
+          <p class="text-xs sm:text-[13px] text-stone-800 font-medium leading-snug mt-1">
+            Explore bold seasonings, classic sea-salt perfection, and hearty kettle-cooked waves. Filter flavors by vibe, inspect crunch &amp; heat profiles, and pack your custom snack bundle.
+          </p>
         </div>
 
-        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-lays-dark leading-tight tracking-tight">
-          Big Flavor Starts With <span class="text-lays-red underline decoration-white decoration-4 underline-offset-4">One Crisp</span>.
-        </h1>
-
-        <p class="text-base sm:text-lg text-stone-800 font-medium max-w-2xl mx-auto leading-relaxed">
-          Explore bold seasonings, classic sea-salt perfection, and hearty kettle-cooked waves. Filter flavors by vibe, inspect crunch & heat profiles, and pack your custom snack bundle.
-        </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
-          <a href="#flavors" class="bg-lays-red hover:bg-lays-crimson text-white font-bold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-all active:scale-95">
+        <!-- Right: Actions & Quick Stats in One Horizontal Row -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <a href="#flavors" class="bg-lays-red hover:bg-lays-crimson text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-full shadow-md hover:shadow-lg transition-all active:scale-95 whitespace-nowrap">
             Explore Flavors
           </a>
           <button
             id="random-flavor-btn"
             type="button"
-            class="bg-white hover:bg-amber-50 text-lays-dark font-bold px-6 py-3.5 rounded-full border-2 border-lays-dark/15 shadow-sm transition-all active:scale-95 cursor-pointer"
+            class="bg-white hover:bg-amber-50 text-lays-dark font-bold text-xs sm:text-sm px-4 py-2 rounded-full border border-lays-dark/15 shadow-sm transition-all active:scale-95 cursor-pointer whitespace-nowrap"
           >
             🎲 Surprise Me
           </button>
-        </div>
 
-        <!-- Quick Stats -->
-        <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-3 max-w-lg mx-auto">
-          <div class="bg-white/90 backdrop-blur rounded-2xl p-3 border border-amber-300/70">
-            <div class="font-display font-bold text-xl sm:text-2xl text-lays-red">24h</div>
-            <div class="text-xs font-semibold text-stone-700">Farm to Bag</div>
-          </div>
-          <div class="bg-white/90 backdrop-blur rounded-2xl p-3 border border-amber-300/70">
-            <div class="font-display font-bold text-xl sm:text-2xl text-lays-dark">0g</div>
-            <div class="text-xs font-semibold text-stone-700">Trans Fat</div>
-          </div>
-          <div class="bg-white/90 backdrop-blur rounded-2xl p-3 border border-amber-300/70">
-            <div class="font-display font-bold text-xl sm:text-2xl text-lays-herb">GF</div>
-            <div class="text-xs font-semibold text-stone-700">Gluten-Free Core</div>
+          <div class="hidden sm:block h-6 w-px bg-amber-700/20 mx-0.5"></div>
+
+          <!-- Quick Stats -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <div class="bg-white/90 backdrop-blur rounded-xl px-2.5 py-1.5 border border-amber-300/70 flex items-center gap-1.5 whitespace-nowrap">
+              <span class="font-display font-bold text-sm text-lays-red leading-none">24h</span>
+              <span class="text-[11px] font-semibold text-stone-700 leading-none">Farm to Bag</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur rounded-xl px-2.5 py-1.5 border border-amber-300/70 flex items-center gap-1.5 whitespace-nowrap">
+              <span class="font-display font-bold text-sm text-lays-dark leading-none">0g</span>
+              <span class="text-[11px] font-semibold text-stone-700 leading-none">Trans Fat</span>
+            </div>
+            <div class="bg-white/90 backdrop-blur rounded-xl px-2.5 py-1.5 border border-amber-300/70 flex items-center gap-1.5 whitespace-nowrap">
+              <span class="font-display font-bold text-sm text-lays-herb leading-none">GF</span>
+              <span class="text-[11px] font-semibold text-stone-700 leading-none">Gluten-Free Core</span>
+            </div>
           </div>
         </div>
       </div>
@@ -273,7 +272,7 @@
 
       <!-- Centered Foreground Signature Pick Card -->
       <div class="relative z-10 w-full max-w-sm px-4 sm:px-0">
-        <div class="animate-float-slow w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-lays-red">
+        <div class="w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-lays-red">
           <div class="flex items-center justify-between mb-4">
             <span class="bg-lays-yellow text-lays-dark font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
               Signature Pick
