@@ -933,8 +933,8 @@
           manualDelta += direction * getSlideStep();
         }
 
-        prevBtn?.addEventListener('click', () => stepSlider(-1));
-        nextBtn?.addEventListener('click', () => stepSlider(1));
+        prevBtn?.addEventListener('click', () => stepSlider(1));
+        nextBtn?.addEventListener('click', () => stepSlider(-1));
 
         [viewport, prevBtn, nextBtn].forEach((el) => {
           el?.addEventListener('mouseenter', () => {
@@ -953,7 +953,7 @@
           const period = getLoopPeriod();
 
           if (Math.abs(manualDelta) > 0.5) {
-            const step = manualDelta * Math.min(1, dt * 12);
+            const step = manualDelta * Math.min(1, dt * 10);
             offsetX = wrapOffset(offsetX + step, period);
             manualDelta -= step;
           } else {
@@ -962,7 +962,7 @@
               manualDelta = 0;
             }
             if (!isPaused) {
-              const autoSpeed = period / 22;
+              const autoSpeed = period / 10;
               offsetX = wrapOffset(offsetX + autoSpeed * dt, period);
             }
           }
