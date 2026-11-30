@@ -201,7 +201,7 @@
       </button>
 
       <!-- Broad Horizontal Background Image Slider -->
-      <div id="signature-slider-viewport" class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-52 sm:h-60 z-0 overflow-hidden pointer-events-auto select-none" aria-label="Signature Pick broad horizontal background image slider">
+      <div id="signature-slider-viewport" class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-52 sm:h-60 z-0 overflow-hidden pointer-events-auto select-none cursor-grab active:cursor-grabbing touch-pan-y" aria-label="Signature Pick broad horizontal background image slider">
         <div id="signature-back-slider" class="signature-back-slider-track h-full items-center gap-6">
           <!-- Slide Set 1 (Transparent Chips Pack Images) -->
           <div data-slide-key="yellow" class="w-44 sm:w-52 lg:w-60 h-48 sm:h-56 bg-transparent shrink-0 relative flex items-center justify-center">
@@ -298,7 +298,7 @@
       </div>
 
       <!-- Centered Foreground Signature Pick Pose (Transparent Background) -->
-      <div class="relative z-10 w-full max-w-[26rem] px-4 sm:px-0">
+      <div class="relative z-10 w-full max-w-[26rem] px-4 sm:px-0 pointer-events-none">
         <div id="hero-pose-card" class="w-full bg-transparent">
           <!-- Flavor Pose Image -->
           <div class="w-full h-80 sm:h-[22rem] flex items-end justify-center overflow-hidden">
@@ -306,11 +306,12 @@
               id="hero-pose-img"
               src="./Lay's%20Pose/yellowlays.png"
               alt="Enjoying Lay's Classic Salted crisps"
-              class="h-full w-full object-contain object-bottom scale-[1.22] origin-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.24)]"
+              draggable="false"
+              class="h-full w-full object-contain object-bottom scale-[1.22] origin-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.24)] select-none"
             />
           </div>
 
-          <div class="bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between">
+          <div class="pointer-events-auto bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between">
             <div>
               <div class="text-xs text-stone-600 font-semibold">Crunch Rating</div>
               <div id="hero-crunch-bars" class="flex gap-1 mt-1">
@@ -912,6 +913,8 @@
         let offsetX = 0;
         let manualDelta = 0;
         let isPaused = false;
+        let isDragging = false;
+        let dragLastX = 0;
         let lastTime = null;
         let lastCenteredKey = null;
 
@@ -936,6 +939,54 @@
         prevBtn?.addEventListener('click', () => stepSlider(1));
         nextBtn?.addEventListener('click', () => stepSlider(-1));
 
+        // Prevent native ghost image dragging so pointer drag stays responsive
+        track.addEventListener('dragstart', (e) => e.preventDefault());
+
+        // Manual cursor drag / touch swipe
+        viewport?.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          isDragging = true;
+          dragLastX = e.clientX;
+          manualDelta = 0;
+          try {
+            viewport.setPointerCapture?.(e.pointerId);
+          } catch (_) {}
+        });
+
+        viewport?.addEventListener('pointermove', (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragLastX;
+          dragLastX = e.clientX;
+          offsetX = wrapOffset(offsetX - dx, getLoopPeriod());
+        });
+
+        function endDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          if (e && e.pointerId !== undefined) {
+            try {
+              viewport.releasePointerCapture?.(e.pointerId);
+            } catch (_) {}
+          }
+        }
+
+        viewport?.addEventListener('pointerup', endDrag);
+        viewport?.addEventListener('pointercancel', endDrag);
+
+        // Horizontal trackpad/mouse wheel scrub (keeps normal vertical page scroll intact)
+        viewport?.addEventListener(
+          'wheel',
+          (e) => {
+            const isHorizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+            if (!isHorizontal && !e.shiftKey) return;
+            e.preventDefault();
+            const delta = isHorizontal ? e.deltaX : e.deltaY;
+            manualDelta = 0;
+            offsetX = wrapOffset(offsetX + delta, getLoopPeriod());
+          },
+          { passive: false }
+        );
+
         [viewport, prevBtn, nextBtn].forEach((el) => {
           el?.addEventListener('mouseenter', () => {
             isPaused = true;
@@ -952,18 +1003,20 @@
 
           const period = getLoopPeriod();
 
-          if (Math.abs(manualDelta) > 0.5) {
-            const step = manualDelta * Math.min(1, dt * 10);
-            offsetX = wrapOffset(offsetX + step, period);
-            manualDelta -= step;
-          } else {
-            if (manualDelta !== 0) {
-              offsetX = wrapOffset(offsetX + manualDelta, period);
-              manualDelta = 0;
-            }
-            if (!isPaused) {
-              const autoSpeed = period / 10;
-              offsetX = wrapOffset(offsetX + autoSpeed * dt, period);
+          if (!isDragging) {
+            if (Math.abs(manualDelta) > 0.5) {
+              const step = manualDelta * Math.min(1, dt * 10);
+              offsetX = wrapOffset(offsetX + step, period);
+              manualDelta -= step;
+            } else {
+              if (manualDelta !== 0) {
+                offsetX = wrapOffset(offsetX + manualDelta, period);
+                manualDelta = 0;
+              }
+              if (!isPaused) {
+                const autoSpeed = period / 10;
+                offsetX = wrapOffset(offsetX + autoSpeed * dt, period);
+              }
             }
           }
 
