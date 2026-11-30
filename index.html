@@ -44,18 +44,11 @@
       background: radial-gradient(circle at 75% 30%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 209, 0, 0) 55%),
                   linear-gradient(135deg, #FFD100 0%, #F5B800 60%, #EAB308 100%);
     }
-    @keyframes backSliderScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
     .signature-back-slider-track {
       display: flex;
       width: max-content;
       padding-right: 1.5rem;
-      animation: backSliderScroll 22s linear infinite;
-    }
-    .signature-back-slider-track:hover {
-      animation-play-state: paused;
+      will-change: transform;
     }
   </style>
 </head>
@@ -184,8 +177,31 @@
 
     <!-- Showcase Band Below Headline: Broad Horizontal Image Slider Behind Centered Signature Pick Card -->
     <div class="relative w-full pb-12 sm:pb-16 pt-4 flex items-center justify-center">
+      <!-- Small Manual Left / Right Slider Controls -->
+      <button
+        id="slider-prev-btn"
+        type="button"
+        aria-label="Previous flavor slide"
+        class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-lays-yellow text-lays-dark border-2 border-lays-red/80 shadow-md flex items-center justify-center transition-all active:scale-90 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+
+      <button
+        id="slider-next-btn"
+        type="button"
+        aria-label="Next flavor slide"
+        class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-lays-yellow text-lays-dark border-2 border-lays-red/80 shadow-md flex items-center justify-center transition-all active:scale-90 cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
       <!-- Broad Horizontal Background Image Slider -->
-      <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-52 sm:h-60 z-0 overflow-hidden pointer-events-auto select-none" aria-label="Signature Pick broad horizontal background image slider">
+      <div id="signature-slider-viewport" class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-52 sm:h-60 z-0 overflow-hidden pointer-events-auto select-none" aria-label="Signature Pick broad horizontal background image slider">
         <div id="signature-back-slider" class="signature-back-slider-track h-full items-center gap-6">
           <!-- Slide Set 1 (Transparent Chips Pack Images) -->
           <div data-slide-key="yellow" class="w-44 sm:w-52 lg:w-60 h-48 sm:h-56 bg-transparent shrink-0 relative flex items-center justify-center">
@@ -281,22 +297,22 @@
         </div>
       </div>
 
-      <!-- Centered Foreground Signature Pick Card -->
+      <!-- Centered Foreground Signature Pick Pose (Transparent Background) -->
       <div class="relative z-10 w-full max-w-[26rem] px-4 sm:px-0">
-        <div id="hero-pose-card" class="w-full bg-white rounded-3xl px-5 pt-1 pb-5 sm:px-6 sm:pt-2 sm:pb-6 shadow-2xl border-4 border-lays-red overflow-hidden">
+        <div id="hero-pose-card" class="w-full bg-transparent">
           <!-- Flavor Pose Image -->
-          <div class="-mx-5 sm:-mx-6 h-80 sm:h-[22rem] flex items-end justify-center overflow-hidden">
+          <div class="w-full h-80 sm:h-[22rem] flex items-end justify-center overflow-hidden">
             <img
               id="hero-pose-img"
-              src="./Lay's%20Pose/yellowlays-Photoroom.png"
+              src="./Lay's%20Pose/yellowlays.png"
               alt="Enjoying Lay's Classic Salted crisps"
-              class="h-full w-full object-contain object-bottom scale-[1.22] origin-bottom drop-shadow-[0_10px_16px_rgba(0,0,0,0.16)]"
+              class="h-full w-full object-contain object-bottom scale-[1.22] origin-bottom drop-shadow-[0_14px_20px_rgba(0,0,0,0.24)]"
             />
           </div>
 
-          <div class="mt-4 flex items-center justify-between">
+          <div class="bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between">
             <div>
-              <div class="text-xs text-stone-500 font-semibold">Crunch Rating</div>
+              <div class="text-xs text-stone-600 font-semibold">Crunch Rating</div>
               <div id="hero-crunch-bars" class="flex gap-1 mt-1">
                 <span class="w-5 h-2 rounded-full bg-lays-red"></span>
                 <span class="w-5 h-2 rounded-full bg-lays-red"></span>
@@ -817,37 +833,37 @@
       }
 
       const HERO_POSE_IMAGES = {
-        classic: "./Lay's%20Pose/yellowlays-Photoroom.png",
-        'sour-cream-onion': "./Lay's%20Pose/greenlays-Photoroom.png",
-        barbecue: "./Lay's%20Pose/orangelays-Photoroom.png",
-        'flamin-hot': "./Lay's%20Pose/redlays-Photoroom.png",
-        'cheddar-jalapeno': "./Lay's%20Pose/orangelays-Photoroom.png",
-        'kettle-jalapeno': "./Lay's%20Pose/bluelays-Photoroom.png"
+        classic: "./Lay's%20Pose/yellowlays.png",
+        'sour-cream-onion': "./Lay's%20Pose/greenlays.png",
+        barbecue: "./Lay's%20Pose/orangelays.png",
+        'flamin-hot': "./Lay's%20Pose/redlays.png",
+        'cheddar-jalapeno': "./Lay's%20Pose/orangelays.png",
+        'kettle-jalapeno': "./Lay's%20Pose/bluelays.png"
       };
 
       const SLIDE_POSE_MAP = {
         yellow: {
-          src: "./Lay's%20Pose/yellowlays-Photoroom.png",
+          src: "./Lay's%20Pose/yellowlays.png",
           alt: "Enjoying Lay's Classic Salted crisps",
           flavorId: 'classic'
         },
         red: {
-          src: "./Lay's%20Pose/redlays-Photoroom.png",
+          src: "./Lay's%20Pose/redlays.png",
           alt: "Enjoying Lay's Spanish Tomato Tango crisps",
           flavorId: 'flamin-hot'
         },
         green: {
-          src: "./Lay's%20Pose/greenlays-Photoroom.png",
+          src: "./Lay's%20Pose/greenlays.png",
           alt: "Enjoying Lay's Cream & Onion crisps",
           flavorId: 'sour-cream-onion'
         },
         orange: {
-          src: "./Lay's%20Pose/orangelays-Photoroom.png",
+          src: "./Lay's%20Pose/orangelays.png",
           alt: "Enjoying Lay's Hot 'n' Sweet Chilli crisps",
           flavorId: 'barbecue'
         },
         blue: {
-          src: "./Lay's%20Pose/bluelays-Photoroom.png",
+          src: "./Lay's%20Pose/bluelays.png",
           alt: "Enjoying Lay's Magic Masala crisps",
           flavorId: 'kettle-jalapeno'
         }
@@ -884,15 +900,75 @@
 
       function startSliderPoseSync() {
         const track = document.getElementById('signature-back-slider');
+        const viewport = document.getElementById('signature-slider-viewport');
         const poseCard = document.getElementById('hero-pose-card');
+        const prevBtn = document.getElementById('slider-prev-btn');
+        const nextBtn = document.getElementById('slider-next-btn');
         if (!track || !poseCard) return;
 
         const slides = Array.from(track.querySelectorAll('[data-slide-key]'));
         if (!slides.length) return;
 
+        let offsetX = 0;
+        let manualDelta = 0;
+        let isPaused = false;
+        let lastTime = null;
         let lastCenteredKey = null;
 
-        function tick() {
+        function getLoopPeriod() {
+          return track.scrollWidth / 2 || 1;
+        }
+
+        function wrapOffset(val, period) {
+          return ((val % period) + period) % period;
+        }
+
+        function getSlideStep() {
+          const slideWidth = slides[0].getBoundingClientRect().width || 240;
+          const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap) || 24;
+          return slideWidth + gap;
+        }
+
+        function stepSlider(direction) {
+          manualDelta += direction * getSlideStep();
+        }
+
+        prevBtn?.addEventListener('click', () => stepSlider(-1));
+        nextBtn?.addEventListener('click', () => stepSlider(1));
+
+        [viewport, prevBtn, nextBtn].forEach((el) => {
+          el?.addEventListener('mouseenter', () => {
+            isPaused = true;
+          });
+          el?.addEventListener('mouseleave', () => {
+            isPaused = false;
+          });
+        });
+
+        function tick(timestamp) {
+          if (lastTime === null) lastTime = timestamp;
+          const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+          lastTime = timestamp;
+
+          const period = getLoopPeriod();
+
+          if (Math.abs(manualDelta) > 0.5) {
+            const step = manualDelta * Math.min(1, dt * 12);
+            offsetX = wrapOffset(offsetX + step, period);
+            manualDelta -= step;
+          } else {
+            if (manualDelta !== 0) {
+              offsetX = wrapOffset(offsetX + manualDelta, period);
+              manualDelta = 0;
+            }
+            if (!isPaused) {
+              const autoSpeed = period / 22;
+              offsetX = wrapOffset(offsetX + autoSpeed * dt, period);
+            }
+          }
+
+          track.style.transform = `translate3d(${-offsetX}px, 0, 0)`;
+
           const cardRect = poseCard.getBoundingClientRect();
           const frameCenterX = cardRect.left + cardRect.width / 2;
 
