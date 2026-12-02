@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom sunburst hero accent and hardware-accelerated slider track */
+.sunburst-bg {
+  background: radial-gradient(
+      circle at 75% 30%,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 209, 0, 0) 55%
+    ),
+    linear-gradient(135deg, #ffd100 0%, #f5b800 60%, #eab308 100%);
+}
+
+.signature-back-slider-track {
+  display: flex;
+  width: max-content;
+  padding-right: 1.5rem;
+  will-change: transform;
+}
