@@ -1,0 +1,259 @@
+import type {
+  FaqItem,
+  FarmPillar,
+  Flavor,
+  PairingItem,
+  SlideKey,
+  SlidePackItem,
+  SlidePoseMeta,
+} from '@/types/lays';
+
+export const FLAVORS_DATA: Flavor[] = [
+  {
+    id: 'classic',
+    name: 'Classic Salted',
+    category: 'classic',
+    badge: 'Original Crisp',
+    tagline: 'Light, crisp & sun-kissed sea salt',
+    description:
+      'Thin-sliced golden potatoes lightly seasoned with crisp sea salt for an unmistakable, clean crunch.',
+    crunch: 3,
+    spice: 0,
+    size: '184g Bag',
+    price: 3.99,
+    accentClass: 'from-yellow-300 to-amber-400',
+    emoji: '🥔',
+  },
+  {
+    id: 'sour-cream-onion',
+    name: 'Sour Cream & Onion',
+    category: 'classic',
+    badge: 'Fan Favorite',
+    tagline: 'Tangy cream meets savory garden onion',
+    description:
+      'Creamy sour cream flavor balanced with aromatic chives and roasted onion seasoning on every crisp.',
+    crunch: 3,
+    spice: 0,
+    size: '184g Bag',
+    price: 4.19,
+    accentClass: 'from-emerald-200 to-lime-300',
+    emoji: '🌿',
+  },
+  {
+    id: 'barbecue',
+    name: 'Sweet & Smoky BBQ',
+    category: 'classic',
+    badge: 'Smoky Hit',
+    tagline: 'Hickory smoke, brown sugar & tangy spice',
+    description:
+      'Rich barbecue seasoning blending sweet molasses, paprika, and smoky notes with classic potato crunch.',
+    crunch: 3,
+    spice: 1,
+    size: '184g Bag',
+    price: 4.19,
+    accentClass: 'from-orange-300 to-amber-500',
+    emoji: '🍖',
+  },
+  {
+    id: 'flamin-hot',
+    name: "Flamin' Hot",
+    category: 'bold',
+    badge: 'Fiery Kick',
+    tagline: 'Bold chili heat with a tangy finish',
+    description:
+      'Turn up the heat with fiery red chili pepper seasoning crafted for serious spice seekers.',
+    crunch: 4,
+    spice: 4,
+    size: '170g Bag',
+    price: 4.29,
+    accentClass: 'from-red-500 to-rose-600',
+    lightText: true,
+    emoji: '🌶️',
+  },
+  {
+    id: 'cheddar-jalapeno',
+    name: 'Cheddar Jalapeño',
+    category: 'bold',
+    badge: 'Zesty Cheese',
+    tagline: 'Sharp cheddar warmth & green jalapeño zip',
+    description:
+      'Savory aged cheddar meets bright, zesty jalapeño pepper for a lively cheesy crunch.',
+    crunch: 4,
+    spice: 2,
+    size: '170g Bag',
+    price: 4.29,
+    accentClass: 'from-amber-400 to-orange-500',
+    emoji: '🧀',
+  },
+  {
+    id: 'kettle-jalapeno',
+    name: 'Kettle Cooked Jalapeño',
+    category: 'kettle',
+    badge: 'Extra Crunch',
+    tagline: 'Small-batch kettle snap & pepper heat',
+    description:
+      'Batch-cooked for a hearty, extra-crunchy bite paired with bold jalapeño seasoning.',
+    crunch: 5,
+    spice: 3,
+    size: '198g Bag',
+    price: 4.59,
+    accentClass: 'from-yellow-400 to-orange-400',
+    emoji: '🔥',
+  },
+];
+
+export const SLIDER_PACKS: SlidePackItem[] = [
+  {
+    key: 'yellow',
+    packSrc: "/Lay's%20Pack/yellow.png",
+    packAlt: "Lay's Classic Salted potato chips pack",
+    label: 'Classic Salted',
+    pillClass: 'bg-lays-yellow text-lays-dark border border-amber-500/40',
+  },
+  {
+    key: 'red',
+    packSrc: "/Lay's%20Pack/red.png",
+    packAlt: "Lay's Spanish Tomato Tango potato chips pack",
+    label: 'Spanish Tomato Tango',
+    pillClass: 'bg-lays-red text-white',
+  },
+  {
+    key: 'green',
+    packSrc: "/Lay's%20Pack/green.png",
+    packAlt: "Lay's American Style Cream & Onion potato chips pack",
+    label: 'Cream & Onion',
+    pillClass: 'bg-lays-herb text-white',
+  },
+  {
+    key: 'orange',
+    packSrc: "/Lay's%20Pack/orange.png",
+    packAlt: "Lay's West Indies Hot 'n' Sweet Chilli potato chips pack",
+    label: "Hot 'n' Sweet Chilli",
+    pillClass: 'bg-orange-500 text-white',
+  },
+  {
+    key: 'blue',
+    packSrc: "/Lay's%20Pack/blue.png",
+    packAlt: "Lay's India's Magic Masala potato chips pack",
+    label: 'Magic Masala',
+    pillClass: 'bg-blue-600 text-white',
+  },
+];
+
+export const HERO_POSE_IMAGES: Record<string, string> = {
+  classic: "/Lay's%20Pose/yellowlays.png",
+  'sour-cream-onion': "/Lay's%20Pose/greenlays.png",
+  barbecue: "/Lay's%20Pose/orangelays.png",
+  'flamin-hot': "/Lay's%20Pose/redlays.png",
+  'cheddar-jalapeno': "/Lay's%20Pose/orangelays.png",
+  'kettle-jalapeno': "/Lay's%20Pose/bluelays.png",
+};
+
+export const SLIDE_POSE_MAP: Record<SlideKey, SlidePoseMeta> = {
+  yellow: {
+    src: "/Lay's%20Pose/yellowlays.png",
+    alt: "Enjoying Lay's Classic Salted crisps",
+    flavorId: 'classic',
+  },
+  red: {
+    src: "/Lay's%20Pose/redlays.png",
+    alt: "Enjoying Lay's Spanish Tomato Tango crisps",
+    flavorId: 'flamin-hot',
+  },
+  green: {
+    src: "/Lay's%20Pose/greenlays.png",
+    alt: "Enjoying Lay's Cream & Onion crisps",
+    flavorId: 'sour-cream-onion',
+  },
+  orange: {
+    src: "/Lay's%20Pose/orangelays.png",
+    alt: "Enjoying Lay's Hot 'n' Sweet Chilli crisps",
+    flavorId: 'barbecue',
+  },
+  blue: {
+    src: "/Lay's%20Pose/bluelays.png",
+    alt: "Enjoying Lay's Magic Masala crisps",
+    flavorId: 'kettle-jalapeno',
+  },
+};
+
+export const FARM_PILLARS: FarmPillar[] = [
+  {
+    icon: '🌱',
+    iconBgClass: 'bg-lays-yellow text-lays-dark',
+    title: 'Selected Harvest Potatoes',
+    description:
+      'Harvested for high solids and low sugar balance so every slice fries evenly to a warm, golden crunch without excess oil.',
+  },
+  {
+    icon: '⚡',
+    iconBgClass: 'bg-lays-red text-white',
+    title: 'Precision Slicing & Seasoning',
+    description:
+      'Paper-thin classic cuts, deep-ridged wave textures, and kettle batches tumble-coated while warm for edge-to-edge flavor.',
+  },
+  {
+    icon: '🛡️',
+    iconBgClass: 'bg-lays-herb text-white',
+    title: 'Sealed Freshness Cushion',
+    description:
+      'Nitrogen-flushed foil bags protect delicate crisps from crushing and humidity until you tear the bag open.',
+  },
+];
+
+export const PAIRINGS_DATA: PairingItem[] = [
+  {
+    flavorId: 'classic',
+    tagLabel: 'French Onion Dip',
+    tagClass: 'text-amber-800 bg-amber-100',
+    title: 'Classic + Chilled Onion',
+    description: 'Cool, savory dip balances clean sea salt and delicate potato sweetness.',
+    buttonLabel: '+ Add Classic Bag',
+  },
+  {
+    flavorId: 'sour-cream-onion',
+    tagLabel: 'Citrus & Herb',
+    tagClass: 'text-green-800 bg-green-100',
+    title: 'Sour Cream & Onion + Lime',
+    description: 'A squeeze of fresh lime brightens tangy chive and roasted onion notes.',
+    buttonLabel: '+ Add Sour Cream & Onion',
+  },
+  {
+    flavorId: 'flamin-hot',
+    tagLabel: 'Cheddar Queso',
+    tagClass: 'text-red-800 bg-red-100',
+    title: "Flamin' Hot + Warm Queso",
+    description: 'Rich melted cheese rounds out fiery chili kick with creamy contrast.',
+    buttonLabel: "+ Add Flamin' Hot Bag",
+  },
+  {
+    flavorId: 'kettle-jalapeno',
+    tagLabel: 'Avocado Mash',
+    tagClass: 'text-orange-800 bg-orange-100',
+    title: 'Kettle Jalapeño + Guac',
+    description: 'Thick kettle ridges scoop chunky guacamole and hold zippy pepper heat.',
+    buttonLabel: '+ Add Kettle Jalapeño',
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'structure',
+    question: "How is this Lay's website framework structured?",
+    answer:
+      'It combines a yellow-and-red snack brand aesthetic with modular Next.js & TypeScript components: sticky header, interactive hero showcase, live flavor filtering & search, farm-to-bag highlights, pairing cards, a flavor detail modal, and a live Snack Bag drawer.',
+  },
+  {
+    id: 'customize',
+    question: 'Can I customize flavors, prices, or regional varieties?',
+    answer:
+      'Yes! All catalog items live cleanly inside the FLAVORS_DATA array in src/data/flavors.ts so you can add regional hits, update prices, or connect an external API.',
+    codeHighlight: 'FLAVORS_DATA',
+  },
+  {
+    id: 'snack-bag',
+    question: 'Does the Snack Bag work without page reloads?',
+    answer:
+      'Yes. Adding bags, adjusting quantities, removing items, or submitting a sample bundle order updates the React state immediately with toast notifications.',
+  },
+];
