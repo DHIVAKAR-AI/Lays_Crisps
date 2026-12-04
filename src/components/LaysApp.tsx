@@ -10,6 +10,7 @@ import { HeroShowcase } from '@/components/HeroShowcase';
 import { Navbar } from '@/components/Navbar';
 import { PairingMatrix } from '@/components/PairingMatrix';
 import { SnackBagDrawer } from '@/components/SnackBagDrawer';
+import { SuperFansSection } from '@/components/SuperFansSection';
 import { FLAVORS_DATA } from '@/data/flavors';
 import type { BagItem, Flavor, SlidePoseMeta } from '@/types/lays';
 
@@ -120,6 +121,8 @@ export function LaysApp() {
         />
 
         <FlavorCatalog onOpenModal={handleOpenModal} onAddFlavor={handleAddFlavor} />
+
+        <SuperFansSection />
 
         <FarmPromiseSection />
 
