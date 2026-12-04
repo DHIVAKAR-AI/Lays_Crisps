@@ -6,6 +6,7 @@ import type {
   SlideKey,
   SlidePackItem,
   SlidePoseMeta,
+  SuperFanReview,
 } from '@/types/lays';
 
 export const FLAVORS_DATA: Flavor[] = [
@@ -233,6 +234,64 @@ export const PAIRINGS_DATA: PairingItem[] = [
     title: 'Kettle Jalapeño + Guac',
     description: 'Thick kettle ridges scoop chunky guacamole and hold zippy pepper heat.',
     buttonLabel: '+ Add Kettle Jalapeño',
+  },
+];
+
+export const SUPERFANS_DATA: SuperFanReview[] = [
+  {
+    id: 'fan-classic',
+    fanName: 'Aarav Menon',
+    headline: 'Classic Salted Every Movie Night',
+    quote:
+      'Nothing beats the clean golden potato crunch and just-right sea salt. Our weekend watchlist never starts without two party bags on the table.',
+    rating: 5,
+    flavorTag: 'Classic Salted',
+    poseSrc: "/Lay's%20Pose/yellowlays.png",
+    backdropClass: 'from-amber-200 via-yellow-300 to-amber-300',
+  },
+  {
+    id: 'fan-tomato',
+    fanName: 'Priya Nair',
+    headline: 'Spanish Tomato Tango Obsession',
+    quote:
+      'That tangy-sweet tomato zing with crisp ridges hits different every single time. Easily my top desk snack whenever I need a quick afternoon crunch.',
+    rating: 5,
+    flavorTag: 'Spanish Tomato Tango',
+    poseSrc: "/Lay's%20Pose/redlays.png",
+    backdropClass: 'from-rose-200 via-red-300 to-rose-300',
+  },
+  {
+    id: 'fan-cream-onion',
+    fanName: 'Rohan Kapoor',
+    headline: 'Cream & Onion Party Essential',
+    quote:
+      'Smooth garden herb aroma with roasted onion richness that pairs effortlessly with chilled lime dip. Every single bag vanishes in minutes.',
+    rating: 5,
+    flavorTag: 'Cream & Onion',
+    poseSrc: "/Lay's%20Pose/greenlays.png",
+    backdropClass: 'from-emerald-200 via-green-300 to-lime-300',
+  },
+  {
+    id: 'fan-chilli',
+    fanName: 'Meera Iyer',
+    headline: "Hot 'n' Sweet Chilli Crunch",
+    quote:
+      'Sweet glaze upfront followed by a lively red chili warmth—bold, addictive, and seriously crunchy from the very first crisp to the last crumb.',
+    rating: 5,
+    flavorTag: "Hot 'n' Sweet Chilli",
+    poseSrc: "/Lay's%20Pose/orangelays.png",
+    backdropClass: 'from-orange-200 via-amber-300 to-orange-300',
+  },
+  {
+    id: 'fan-masala',
+    fanName: 'Kabir Sharma',
+    headline: 'Magic Masala Game-Day Pick',
+    quote:
+      'Roasted cumin, bold spice, and deep wave crunch make Magic Masala unbeatable during cricket nights with friends. Always stocked in our snack box.',
+    rating: 5,
+    flavorTag: 'Magic Masala',
+    poseSrc: "/Lay's%20Pose/bluelays.png",
+    backdropClass: 'from-sky-200 via-blue-300 to-indigo-300',
   },
 ];
 

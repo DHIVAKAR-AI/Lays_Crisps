@@ -63,3 +63,14 @@ export interface FarmPillar {
   title: string;
   description: string;
 }
+
+export interface SuperFanReview {
+  id: string;
+  fanName: string;
+  headline: string;
+  quote: string;
+  rating: number;
+  flavorTag: string;
+  poseSrc: string;
+  backdropClass: string;
+}
