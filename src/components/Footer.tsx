@@ -12,6 +12,9 @@ export function Footer() {
           <a href="#flavors" className="hover:text-lays-yellow transition-colors">
             Flavors
           </a>
+          <a href="#superfans" className="hover:text-lays-yellow transition-colors">
+            SuperFans
+          </a>
           <a href="#promise" className="hover:text-lays-yellow transition-colors">
             Farm to Bag
           </a>
