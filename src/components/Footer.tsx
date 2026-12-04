@@ -22,7 +22,7 @@ export function Footer() {
             FAQ
           </a>
         </div>
-        <p className="text-xs text-stone-500">Built with Next.js, React &amp; TypeScript.</p>
+        <p className="text-xs text-stone-500">Build By Dhivakar Senthil</p>
       </div>
     </footer>
   );
