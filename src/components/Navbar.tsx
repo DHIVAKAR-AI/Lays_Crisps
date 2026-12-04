@@ -9,6 +9,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { href: '#flavors', label: 'Flavors' },
+  { href: '#superfans', label: 'SuperFans' },
   { href: '#promise', label: 'Farm to Bag' },
   { href: '#pairings', label: 'Dip & Pairings' },
   { href: '#faq', label: 'FAQ' },
