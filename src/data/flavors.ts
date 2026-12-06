@@ -107,6 +107,57 @@ export const FLAVORS_DATA: Flavor[] = [
     emoji: '🔥',
     imageSrc: "/Lay's%20Pack/kettle-jalapeno.png",
   },
+  {
+    id: 'spanish-tomato-tango',
+    name: 'Spanish Tomato Tango',
+    category: 'classic',
+    badge: 'Tangy Zest',
+    tagline: 'Juicy ripe tomato tang & savory spice',
+    description:
+      'Sun-ripened tomato sweetness layered with zesty herbs and light pepper warmth on crisp golden slices.',
+    crunch: 4,
+    spice: 2,
+    size: '170g Bag',
+    price: 4.09,
+    accentClass: 'from-red-400 to-rose-500',
+    lightText: true,
+    emoji: '🍅',
+    imageSrc: "/Lay's%20Pack/red.png",
+  },
+  {
+    id: 'hot-n-sweet-chilli',
+    name: "West Indies' Hot 'n' Sweet Chilli",
+    category: 'bold',
+    badge: 'Sweet Heat',
+    tagline: 'Caramelized chili glaze & fiery crunch',
+    description:
+      'Deep-ridged crisps coated in sweet chili warmth balanced with a lively red pepper kick.',
+    crunch: 4,
+    spice: 3,
+    size: '170g Bag',
+    price: 4.29,
+    accentClass: 'from-orange-400 to-red-500',
+    lightText: true,
+    emoji: '🌶️',
+    imageSrc: "/Lay's%20Pack/orange.png",
+  },
+  {
+    id: 'magic-masala',
+    name: "India's Magic Masala",
+    category: 'kettle',
+    badge: 'Masala Hit',
+    tagline: 'Roasted cumin, coriander & bold chili',
+    description:
+      'Iconic deep-ridged potato chips bursting with aromatic spice blends and bold savory crunch.',
+    crunch: 4,
+    spice: 3,
+    size: '170g Bag',
+    price: 4.29,
+    accentClass: 'from-sky-500 to-blue-600',
+    lightText: true,
+    emoji: '✨',
+    imageSrc: "/Lay's%20Pack/blue.png",
+  },
 ];
 
 export const SLIDER_PACKS: SlidePackItem[] = [
@@ -154,6 +205,9 @@ export const HERO_POSE_IMAGES: Record<string, string> = {
   'flamin-hot': "/Lay's%20Pose/redlays.png",
   'cheddar-jalapeno': "/Lay's%20Pose/orangelays.png",
   'kettle-jalapeno': "/Lay's%20Pose/bluelays.png",
+  'spanish-tomato-tango': "/Lay's%20Pose/redlays.png",
+  'hot-n-sweet-chilli': "/Lay's%20Pose/orangelays.png",
+  'magic-masala': "/Lay's%20Pose/bluelays.png",
 };
 
 export const SLIDE_POSE_MAP: Record<SlideKey, SlidePoseMeta> = {
@@ -165,7 +219,7 @@ export const SLIDE_POSE_MAP: Record<SlideKey, SlidePoseMeta> = {
   red: {
     src: "/Lay's%20Pose/redlays.png",
     alt: "Enjoying Lay's Spanish Tomato Tango crisps",
-    flavorId: 'flamin-hot',
+    flavorId: 'spanish-tomato-tango',
   },
   green: {
     src: "/Lay's%20Pose/greenlays.png",
@@ -175,12 +229,12 @@ export const SLIDE_POSE_MAP: Record<SlideKey, SlidePoseMeta> = {
   orange: {
     src: "/Lay's%20Pose/orangelays.png",
     alt: "Enjoying Lay's Hot 'n' Sweet Chilli crisps",
-    flavorId: 'barbecue',
+    flavorId: 'hot-n-sweet-chilli',
   },
   blue: {
     src: "/Lay's%20Pose/bluelays.png",
     alt: "Enjoying Lay's Magic Masala crisps",
-    flavorId: 'kettle-jalapeno',
+    flavorId: 'magic-masala',
   },
 };
 
