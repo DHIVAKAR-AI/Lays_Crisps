@@ -105,7 +105,7 @@ export function FlavorCatalog({ onOpenModal, onAddFlavor }: FlavorCatalogProps) 
             return (
               <article
                 key={flavor.id}
-                className="bg-white rounded-3xl border border-amber-200 hover:border-lays-red shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
+                className="group bg-white rounded-3xl border border-amber-200 hover:border-lays-red shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   <div className={`bg-gradient-to-br ${flavor.accentClass} p-5`}>
@@ -117,7 +117,16 @@ export function FlavorCatalog({ onOpenModal, onAddFlavor }: FlavorCatalogProps) 
                         {flavor.emoji}
                       </span>
                     </div>
-                    <h3 className={`font-display font-bold text-2xl mt-4 ${headerTextClass}`}>
+
+                    <div className="h-44 sm:h-48 my-3 flex items-center justify-center overflow-hidden">
+                      <img
+                        src={flavor.imageSrc}
+                        alt={`Lay's ${flavor.name} potato chips pack`}
+                        className="h-full w-auto object-contain scale-110 group-hover:scale-[1.18] transition-transform duration-300 drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
+                      />
+                    </div>
+
+                    <h3 className={`font-display font-bold text-2xl ${headerTextClass}`}>
                       {flavor.name}
                     </h3>
                     <p className={`text-xs sm:text-sm font-semibold mt-0.5 ${subTextClass}`}>

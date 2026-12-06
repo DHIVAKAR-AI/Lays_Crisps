@@ -33,19 +33,29 @@ export function FlavorModal({ flavor, onClose, onAddFlavor }: FlavorModalProps) 
           ✕
         </button>
 
-        <div
-          id="modal-badge"
-          className="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-lays-yellow text-lays-dark mb-3"
-        >
-          {flavor.badge}
+        <div className="flex items-center gap-4 mb-3">
+          <div className={`w-24 h-24 rounded-2xl bg-gradient-to-br ${flavor.accentClass} p-2 shrink-0 flex items-center justify-center shadow-sm`}>
+            <img
+              src={flavor.imageSrc}
+              alt={`Lay's ${flavor.name} pack`}
+              className="h-full w-auto object-contain scale-110 drop-shadow-[0_8px_12px_rgba(0,0,0,0.2)]"
+            />
+          </div>
+          <div>
+            <div
+              id="modal-badge"
+              className="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-lays-yellow text-lays-dark mb-2"
+            >
+              {flavor.badge}
+            </div>
+            <h3
+              id="modal-flavor-title"
+              className="font-display font-bold text-2xl sm:text-3xl text-lays-dark"
+            >
+              {flavor.name}
+            </h3>
+          </div>
         </div>
-
-        <h3
-          id="modal-flavor-title"
-          className="font-display font-bold text-2xl sm:text-3xl text-lays-dark"
-        >
-          {flavor.name}
-        </h3>
         <p
           id="modal-flavor-desc"
           className="text-sm sm:text-base text-stone-600 mt-2 leading-relaxed"
