@@ -24,6 +24,7 @@ export const FLAVORS_DATA: Flavor[] = [
     price: 3.99,
     accentClass: 'from-yellow-300 to-amber-400',
     emoji: '🥔',
+    imageSrc: "/Lay's%20Pack/yellow.png",
   },
   {
     id: 'sour-cream-onion',
@@ -39,6 +40,7 @@ export const FLAVORS_DATA: Flavor[] = [
     price: 4.19,
     accentClass: 'from-emerald-200 to-lime-300',
     emoji: '🌿',
+    imageSrc: "/Lay's%20Pack/green.png",
   },
   {
     id: 'barbecue',
@@ -54,6 +56,7 @@ export const FLAVORS_DATA: Flavor[] = [
     price: 4.19,
     accentClass: 'from-orange-300 to-amber-500',
     emoji: '🍖',
+    imageSrc: "/Lay's%20Pack/bbq.png",
   },
   {
     id: 'flamin-hot',
@@ -70,6 +73,7 @@ export const FLAVORS_DATA: Flavor[] = [
     accentClass: 'from-red-500 to-rose-600',
     lightText: true,
     emoji: '🌶️',
+    imageSrc: "/Lay's%20Pack/flamin-hot.png",
   },
   {
     id: 'cheddar-jalapeno',
@@ -85,6 +89,7 @@ export const FLAVORS_DATA: Flavor[] = [
     price: 4.29,
     accentClass: 'from-amber-400 to-orange-500',
     emoji: '🧀',
+    imageSrc: "/Lay's%20Pack/cheddar-jalapeno.png",
   },
   {
     id: 'kettle-jalapeno',
@@ -100,6 +105,7 @@ export const FLAVORS_DATA: Flavor[] = [
     price: 4.59,
     accentClass: 'from-yellow-400 to-orange-400',
     emoji: '🔥',
+    imageSrc: "/Lay's%20Pack/kettle-jalapeno.png",
   },
 ];
 

@@ -18,6 +18,7 @@ export interface Flavor {
   accentClass: string;
   lightText?: boolean;
   emoji: string;
+  imageSrc: string;
 }
 
 export interface BagItem {
