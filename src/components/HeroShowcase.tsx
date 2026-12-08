@@ -28,7 +28,10 @@ export function HeroShowcase({
   const offsetXRef = useRef(0);
   const manualDeltaRef = useRef(0);
   const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
   const dragLastXRef = useRef(0);
+  const hasDraggedRef = useRef(false);
+  const clickedSlideRef = useRef<HTMLElement | null>(null);
   const lastCenteredKeyRef = useRef<SlideKey | null>(null);
 
   const onSelectFromSliderRef = useRef(onSelectFromSlider);
@@ -163,7 +166,11 @@ export function HeroShowcase({
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     isDraggingRef.current = true;
+    dragStartXRef.current = e.clientX;
     dragLastXRef.current = e.clientX;
+    hasDraggedRef.current = false;
+    clickedSlideRef.current =
+      (e.target as HTMLElement | null)?.closest<HTMLElement>('[data-slide-key]') ?? null;
     manualDeltaRef.current = 0;
     try {
       viewportRef.current?.setPointerCapture?.(e.pointerId);
@@ -174,6 +181,9 @@ export function HeroShowcase({
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current || !trackRef.current) return;
+    if (Math.abs(e.clientX - dragStartXRef.current) >= 6) {
+      hasDraggedRef.current = true;
+    }
     const dx = e.clientX - dragLastXRef.current;
     dragLastXRef.current = e.clientX;
     const period = trackRef.current.scrollWidth / 2 || 1;
@@ -188,6 +198,20 @@ export function HeroShowcase({
     } catch {
       // Ignore capture release errors
     }
+
+    if (
+      e.type === 'pointerup' &&
+      !hasDraggedRef.current &&
+      clickedSlideRef.current &&
+      poseCardRef.current
+    ) {
+      const cardRect = poseCardRef.current.getBoundingClientRect();
+      const frameCenterX = cardRect.left + cardRect.width / 2;
+      const slideRect = clickedSlideRef.current.getBoundingClientRect();
+      const slideCenterX = slideRect.left + slideRect.width / 2;
+      manualDeltaRef.current = slideCenterX - frameCenterX;
+    }
+    clickedSlideRef.current = null;
   };
 
   const activePoseSrc =
@@ -326,7 +350,7 @@ export function HeroShowcase({
                   key={`${setIdx}-${slide.key}`}
                   data-slide-key={slide.key}
                   aria-hidden={setIdx === 1 || undefined}
-                  className="w-44 sm:w-52 lg:w-60 h-48 sm:h-56 bg-transparent shrink-0 relative flex items-center justify-center"
+                  className="w-44 sm:w-52 lg:w-60 h-48 sm:h-56 bg-transparent shrink-0 relative flex items-center justify-center cursor-pointer"
                 >
                   <img
                     src={slide.packSrc}
