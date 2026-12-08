@@ -2,7 +2,8 @@ import { FARM_PILLARS } from '@/data/flavors';
 
 export function FarmPromiseSection() {
   return (
-    <section id="promise" className="bg-white py-14 sm:py-20 border-y border-amber-200">
+    <section id="promise" className="relative bg-white py-14 sm:py-20 border-y border-amber-200 overflow-hidden">
+      <div className="crisp-sprinkle-band h-5 w-full absolute top-0 inset-x-0 opacity-70 pointer-events-none" aria-hidden="true" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <span className="text-xs font-extrabold uppercase tracking-widest text-lays-red">
