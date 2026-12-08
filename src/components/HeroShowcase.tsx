@@ -29,7 +29,6 @@ export function HeroShowcase({
 
   const offsetXRef = useRef(0);
   const manualDeltaRef = useRef(0);
-  const isPausedRef = useRef(false);
   const isDraggingRef = useRef(false);
   const dragLastXRef = useRef(0);
   const lastCenteredKeyRef = useRef<SlideKey | null>(null);
@@ -92,10 +91,8 @@ export function HeroShowcase({
             offsetXRef.current = wrapOffset(offsetXRef.current + manualDeltaRef.current, period);
             manualDeltaRef.current = 0;
           }
-          if (!isPausedRef.current) {
-            const autoSpeed = period / 10;
-            offsetXRef.current = wrapOffset(offsetXRef.current + autoSpeed * dt, period);
-          }
+          const autoSpeed = period / 10;
+          offsetXRef.current = wrapOffset(offsetXRef.current + autoSpeed * dt, period);
         }
       }
 
@@ -262,12 +259,6 @@ export function HeroShowcase({
           type="button"
           aria-label="Previous flavor slide"
           onClick={() => stepSlider(1)}
-          onMouseEnter={() => {
-            isPausedRef.current = true;
-          }}
-          onMouseLeave={() => {
-            isPausedRef.current = false;
-          }}
           className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-lays-yellow text-lays-dark border-2 border-lays-red/80 shadow-md flex items-center justify-center transition-all active:scale-90 cursor-pointer"
         >
           <svg
@@ -288,12 +279,6 @@ export function HeroShowcase({
           type="button"
           aria-label="Next flavor slide"
           onClick={() => stepSlider(-1)}
-          onMouseEnter={() => {
-            isPausedRef.current = true;
-          }}
-          onMouseLeave={() => {
-            isPausedRef.current = false;
-          }}
           className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-lays-yellow text-lays-dark border-2 border-lays-red/80 shadow-md flex items-center justify-center transition-all active:scale-90 cursor-pointer"
         >
           <svg
@@ -312,12 +297,6 @@ export function HeroShowcase({
         <div
           ref={viewportRef}
           id="signature-slider-viewport"
-          onMouseEnter={() => {
-            isPausedRef.current = true;
-          }}
-          onMouseLeave={() => {
-            isPausedRef.current = false;
-          }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
