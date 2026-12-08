@@ -118,7 +118,6 @@ export function LaysApp() {
           onSelectFromSlider={handleSelectFromSlider}
           onSurpriseMe={handleSurpriseMe}
           onAddFlavor={handleAddFlavor}
-          onDiscoverFlavor={handleOpenModal}
         />
 
         <FlavorCatalog onOpenModal={handleOpenModal} onAddFlavor={handleAddFlavor} />

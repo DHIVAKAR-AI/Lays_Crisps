@@ -10,7 +10,6 @@ interface HeroShowcaseProps {
   onSelectFromSlider: (flavorId: string, poseMeta: SlidePoseMeta) => void;
   onSurpriseMe: () => void;
   onAddFlavor: (flavorId: string) => void;
-  onDiscoverFlavor: (flavor: Flavor) => void;
 }
 
 export function HeroShowcase({
@@ -19,7 +18,6 @@ export function HeroShowcase({
   onSelectFromSlider,
   onSurpriseMe,
   onAddFlavor,
-  onDiscoverFlavor,
 }: HeroShowcaseProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -51,7 +49,12 @@ export function HeroShowcase({
     const poseCard = poseCardRef.current;
     if (!track || !viewport || !poseCard) return;
 
-    const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-slide-key]'));
+    const slides = Array.from(track.querySelectorAll<HTMLElement>('[data-slide-key]')).map(
+      (el) => ({
+        el,
+        img: el.querySelector<HTMLImageElement>('img'),
+      })
+    );
     if (!slides.length) return;
 
     let rafId = 0;
@@ -100,17 +103,29 @@ export function HeroShowcase({
 
       const cardRect = poseCard.getBoundingClientRect();
       const frameCenterX = cardRect.left + cardRect.width / 2;
+      const scaleRadius = Math.max(cardRect.width * 0.95, 260);
 
       let closestSlide: HTMLElement | null = null;
       let minDistance = Infinity;
 
-      for (const slide of slides) {
-        const rect = slide.getBoundingClientRect();
+      for (const { el, img } of slides) {
+        const rect = el.getBoundingClientRect();
         const slideCenterX = rect.left + rect.width / 2;
         const distance = Math.abs(slideCenterX - frameCenterX);
+
+        // Smoothly scale packet up to 4x bigger as it reaches the center behind the pose
+        const proximity = Math.max(0, 1 - distance / scaleRadius);
+        const eased = proximity * proximity * (3 - 2 * proximity);
+        const packetScale = 1.1 * (1 + 3 * eased);
+
+        el.style.zIndex = String(Math.round(eased * 10));
+        if (img) {
+          img.style.transform = `scale(${packetScale.toFixed(3)})`;
+        }
+
         if (distance < minDistance) {
           minDistance = distance;
-          closestSlide = slide;
+          closestSlide = el;
         }
       }
 
@@ -182,7 +197,7 @@ export function HeroShowcase({
   return (
     <section className="relative sunburst-bg border-b-4 border-lays-red overflow-hidden">
       {/* Hero Headline & Action Block: Compact Horizontal Bar Above the Slider */}
-      <div className="relative z-10 max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 sm:pt-5 sm:pb-4">
+      <div className="relative z-20 max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-3 sm:pt-5 sm:pb-4">
         <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3 xl:gap-5">
           {/* Left: Badge, Headline & Description */}
           <div className="flex-1 min-w-0">
@@ -301,7 +316,7 @@ export function HeroShowcase({
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerEnd}
           onPointerCancel={handlePointerEnd}
-          className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-52 sm:h-60 z-0 overflow-hidden pointer-events-auto select-none cursor-grab active:cursor-grabbing touch-pan-y"
+          className="absolute inset-x-0 inset-y-0 z-0 overflow-x-clip overflow-y-visible pointer-events-auto select-none cursor-grab active:cursor-grabbing touch-pan-y flex items-center"
           aria-label="Signature Pick broad horizontal background image slider"
         >
           <div ref={trackRef} id="signature-back-slider" className="signature-back-slider-track h-full items-center gap-6">
@@ -316,13 +331,8 @@ export function HeroShowcase({
                   <img
                     src={slide.packSrc}
                     alt={setIdx === 0 ? slide.packAlt : ''}
-                    className="w-full h-full object-contain scale-125 drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
+                    className="w-full h-full object-contain will-change-transform drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
                   />
-                  <span
-                    className={`absolute bottom-1.5 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-extrabold px-3.5 py-1 rounded-full shadow-md ${slide.pillClass}`}
-                  >
-                    {slide.label}
-                  </span>
                 </div>
               ))
             )}
@@ -344,20 +354,7 @@ export function HeroShowcase({
 
             <div className="pointer-events-auto bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between gap-2">
               <div>
-                <button
-                  type="button"
-                  onClick={() => onDiscoverFlavor(selectedFlavor)}
-                  className="text-left group cursor-pointer focus:outline-none"
-                  title="Inspect active flavor details"
-                >
-                  <div className="text-[11px] font-extrabold text-lays-red group-hover:underline flex items-center gap-1">
-                    <span>{selectedFlavor.name}</span>
-                    <span aria-hidden="true">›</span>
-                  </div>
-                </button>
-                <div className="text-[11px] text-stone-500 font-semibold mt-0.5">
-                  Crunch Rating
-                </div>
+                <div className="text-xs text-stone-600 font-semibold">Crunch Rating</div>
                 <div
                   id="hero-crunch-bars"
                   className="flex gap-1 mt-1"
