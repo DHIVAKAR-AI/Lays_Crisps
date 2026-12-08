@@ -18,3 +18,11 @@
   padding-right: 1.5rem;
   will-change: transform;
 }
+
+/* Subtle salted-crisp crumb transition accent */
+.crisp-sprinkle-band {
+  background-image: radial-gradient(rgba(234, 179, 8, 0.35) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(227, 24, 55, 0.16) 1.2px, transparent 1.2px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 14px;
+}
