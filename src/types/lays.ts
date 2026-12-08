@@ -4,6 +4,14 @@ export type FilterCategory = 'all' | FlavorCategory;
 
 export type SlideKey = 'yellow' | 'red' | 'green' | 'orange' | 'blue';
 
+export interface NutritionFacts {
+  servingSize: string;
+  calories: number;
+  totalFat: string;
+  sodium: string;
+  carbs: string;
+}
+
 export interface Flavor {
   id: string;
   name: string;
@@ -19,6 +27,7 @@ export interface Flavor {
   lightText?: boolean;
   emoji: string;
   imageSrc: string;
+  nutrition: NutritionFacts;
 }
 
 export interface BagItem {
@@ -49,6 +58,7 @@ export interface PairingItem {
   title: string;
   description: string;
   buttonLabel: string;
+  packSrc: string;
 }
 
 export interface FaqItem {

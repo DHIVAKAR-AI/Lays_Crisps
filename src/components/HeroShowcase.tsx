@@ -352,30 +352,7 @@ export function HeroShowcase({
 
         {/* Centered Foreground Signature Pick Pose (Transparent Background) */}
         <div className="relative z-10 w-full max-w-[26rem] px-4 sm:px-0 pointer-events-none">
-          {/* Playful Sunburst Rays Accent Behind Centered Pose */}
-          <svg
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[27rem] h-[27rem] sm:w-[31rem] sm:h-[31rem] text-white/35 pointer-events-none select-none"
-            viewBox="0 0 200 200"
-            aria-hidden="true"
-          >
-            {Array.from({ length: 18 }).map((_, idx) => {
-              const angle = idx * 20;
-              return (
-                <rect
-                  key={angle}
-                  x="97"
-                  y="4"
-                  width="6"
-                  height="32"
-                  rx="3"
-                  fill="currentColor"
-                  transform={`rotate(${angle} 100 100)`}
-                />
-              );
-            })}
-          </svg>
-
-          <div ref={poseCardRef} id="hero-pose-card" className="relative z-10 w-full bg-transparent">
+          <div ref={poseCardRef} id="hero-pose-card" className="w-full bg-transparent">
             <div className="w-full h-80 sm:h-[22rem] flex items-end justify-center overflow-hidden">
               <img
                 id="hero-pose-img"
