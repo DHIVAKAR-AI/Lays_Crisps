@@ -108,9 +108,15 @@ export function FlavorCatalog({ onOpenModal, onAddFlavor }: FlavorCatalogProps) 
                 className="group bg-white rounded-3xl border border-amber-200 hover:border-lays-red shadow-sm hover:shadow-lg transition-all overflow-hidden flex flex-col justify-between"
               >
                 <div>
-                  <div className={`bg-gradient-to-br ${flavor.accentClass} p-5`}>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="bg-white/90 text-lays-dark text-xs font-extrabold px-3 py-1 rounded-full">
+                  <div className={`relative bg-gradient-to-br ${flavor.accentClass} p-5 overflow-hidden`}>
+                    {/* Soft radial spotlight behind pack */}
+                    <div
+                      className="pointer-events-none absolute inset-x-0 top-6 h-44 bg-[radial-gradient(circle,rgba(255,255,255,0.34)_0%,transparent_68%)]"
+                      aria-hidden="true"
+                    />
+
+                    <div className="relative z-10 flex items-center justify-between gap-2">
+                      <span className="bg-white/95 text-lays-dark text-xs font-extrabold px-3 py-1 rounded-full shadow-sm">
                         {flavor.badge}
                       </span>
                       <span className="text-2xl" aria-hidden="true">
@@ -118,41 +124,61 @@ export function FlavorCatalog({ onOpenModal, onAddFlavor }: FlavorCatalogProps) 
                       </span>
                     </div>
 
-                    <div className="h-44 sm:h-48 my-3 flex items-center justify-center overflow-hidden">
+                    <div className="relative z-10 h-44 sm:h-48 my-3 flex items-center justify-center overflow-hidden">
                       <img
                         src={flavor.imageSrc}
                         alt={`Lay's ${flavor.name} potato chips pack`}
-                        className="h-full w-auto object-contain scale-110 group-hover:scale-[1.18] transition-transform duration-300 drop-shadow-[0_12px_16px_rgba(0,0,0,0.22)]"
+                        className="h-full w-auto object-contain scale-110 group-hover:scale-[1.18] transition-transform duration-300 drop-shadow-[0_14px_18px_rgba(0,0,0,0.28)]"
                       />
                     </div>
 
-                    <h3 className={`font-display font-bold text-2xl ${headerTextClass}`}>
+                    <h3 className={`relative z-10 font-display font-bold text-2xl ${headerTextClass}`}>
                       {flavor.name}
                     </h3>
-                    <p className={`text-xs sm:text-sm font-semibold mt-0.5 ${subTextClass}`}>
+                    <p className={`relative z-10 text-xs sm:text-sm font-semibold mt-0.5 ${subTextClass}`}>
                       {flavor.tagline}
                     </p>
                   </div>
 
                   <div className="p-5 space-y-4">
                     <p className="text-sm text-stone-600 leading-relaxed">{flavor.description}</p>
-                    <div className="flex items-center justify-between pt-1">
-                      <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">
-                          Crunch
-                        </span>
-                        <div
-                          className="flex items-center gap-1 mt-1"
-                          aria-label={`Crunch ${flavor.crunch} out of 5`}
-                        >
-                          {[1, 2, 3, 4, 5].map((level) => (
-                            <span
-                              key={level}
-                              className={`w-4 h-1.5 rounded-full ${
-                                level <= flavor.crunch ? 'bg-lays-red' : 'bg-stone-200'
-                              }`}
-                            />
-                          ))}
+                    <div className="flex items-center justify-between gap-3 pt-1">
+                      <div className="flex items-center gap-4">
+                        <div>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">
+                            Crunch
+                          </span>
+                          <div
+                            className="flex items-center gap-1 mt-1"
+                            aria-label={`Crunch ${flavor.crunch} out of 5`}
+                          >
+                            {[1, 2, 3, 4, 5].map((level) => (
+                              <span
+                                key={level}
+                                className={`w-3.5 h-1.5 rounded-full ${
+                                  level <= flavor.crunch ? 'bg-lays-red' : 'bg-stone-200'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
+                        <div>
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-stone-400 block">
+                            Heat
+                          </span>
+                          <div
+                            className="flex items-center gap-1 mt-1"
+                            aria-label={`Spice ${flavor.spice} out of 5`}
+                          >
+                            {[1, 2, 3, 4].map((level) => (
+                              <span
+                                key={level}
+                                className={`w-2 h-2 rounded-full ${
+                                  level <= flavor.spice ? 'bg-orange-500' : 'bg-stone-200'
+                                }`}
+                              />
+                            ))}
+                          </div>
                         </div>
                       </div>
                       <div className="text-right">
@@ -173,7 +199,7 @@ export function FlavorCatalog({ onOpenModal, onAddFlavor }: FlavorCatalogProps) 
                     onClick={() => onOpenModal(flavor)}
                     className="flex-1 py-2.5 px-3 rounded-xl border-2 border-amber-200 hover:border-lays-dark text-lays-dark font-bold text-xs sm:text-sm transition-colors cursor-pointer"
                   >
-                    Details
+                    Discover More
                   </button>
                   <button
                     type="button"
