@@ -118,6 +118,7 @@ export function LaysApp() {
           onSelectFromSlider={handleSelectFromSlider}
           onSurpriseMe={handleSurpriseMe}
           onAddFlavor={handleAddFlavor}
+          onDiscoverFlavor={handleOpenModal}
         />
 
         <FlavorCatalog onOpenModal={handleOpenModal} onAddFlavor={handleAddFlavor} />
@@ -137,6 +138,10 @@ export function LaysApp() {
         flavor={modalFlavor}
         onClose={() => setModalFlavor(null)}
         onAddFlavor={handleAddFlavor}
+        onSelectFlavor={(nextFlavor) => {
+          setSelectedFlavor(nextFlavor);
+          setModalFlavor(nextFlavor);
+        }}
       />
 
       <SnackBagDrawer

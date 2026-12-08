@@ -27,13 +27,20 @@ export function PairingMatrix({ onAddFlavor }: PairingMatrixProps) {
         {PAIRINGS_DATA.map((item) => (
           <div
             key={item.flavorId}
-            className="pairing-card bg-white rounded-3xl p-5 border border-amber-200 hover:border-lays-red shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
+            className="pairing-card group bg-white rounded-3xl p-5 border border-amber-200 hover:border-lays-red shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
-              <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${item.tagClass}`}>
-                {item.tagLabel}
-              </span>
-              <h3 className="font-display font-bold text-lg text-lays-dark mt-3">{item.title}</h3>
+              <div className="flex items-start justify-between gap-2">
+                <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${item.tagClass}`}>
+                  {item.tagLabel}
+                </span>
+                <img
+                  src={item.packSrc}
+                  alt={item.title}
+                  className="w-12 h-12 object-contain shrink-0 -mt-1 group-hover:scale-110 transition-transform drop-shadow-sm"
+                />
+              </div>
+              <h3 className="font-display font-bold text-lg text-lays-dark mt-2">{item.title}</h3>
               <p className="text-xs sm:text-sm text-stone-600 mt-1.5">{item.description}</p>
             </div>
             <button

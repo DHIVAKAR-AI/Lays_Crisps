@@ -10,6 +10,7 @@ interface HeroShowcaseProps {
   onSelectFromSlider: (flavorId: string, poseMeta: SlidePoseMeta) => void;
   onSurpriseMe: () => void;
   onAddFlavor: (flavorId: string) => void;
+  onDiscoverFlavor: (flavor: Flavor) => void;
 }
 
 export function HeroShowcase({
@@ -18,6 +19,7 @@ export function HeroShowcase({
   onSelectFromSlider,
   onSurpriseMe,
   onAddFlavor,
+  onDiscoverFlavor,
 }: HeroShowcaseProps) {
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -350,7 +352,30 @@ export function HeroShowcase({
 
         {/* Centered Foreground Signature Pick Pose (Transparent Background) */}
         <div className="relative z-10 w-full max-w-[26rem] px-4 sm:px-0 pointer-events-none">
-          <div ref={poseCardRef} id="hero-pose-card" className="w-full bg-transparent">
+          {/* Playful Sunburst Rays Accent Behind Centered Pose */}
+          <svg
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[54%] w-[27rem] h-[27rem] sm:w-[31rem] sm:h-[31rem] text-white/35 pointer-events-none select-none"
+            viewBox="0 0 200 200"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 18 }).map((_, idx) => {
+              const angle = idx * 20;
+              return (
+                <rect
+                  key={angle}
+                  x="97"
+                  y="4"
+                  width="6"
+                  height="32"
+                  rx="3"
+                  fill="currentColor"
+                  transform={`rotate(${angle} 100 100)`}
+                />
+              );
+            })}
+          </svg>
+
+          <div ref={poseCardRef} id="hero-pose-card" className="relative z-10 w-full bg-transparent">
             <div className="w-full h-80 sm:h-[22rem] flex items-end justify-center overflow-hidden">
               <img
                 id="hero-pose-img"
@@ -361,9 +386,22 @@ export function HeroShowcase({
               />
             </div>
 
-            <div className="pointer-events-auto bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between">
+            <div className="pointer-events-auto bg-white/95 backdrop-blur rounded-2xl px-4 py-2.5 shadow-xl border-2 border-lays-red flex items-center justify-between gap-2">
               <div>
-                <div className="text-xs text-stone-600 font-semibold">Crunch Rating</div>
+                <button
+                  type="button"
+                  onClick={() => onDiscoverFlavor(selectedFlavor)}
+                  className="text-left group cursor-pointer focus:outline-none"
+                  title="Inspect active flavor details"
+                >
+                  <div className="text-[11px] font-extrabold text-lays-red group-hover:underline flex items-center gap-1">
+                    <span>{selectedFlavor.name}</span>
+                    <span aria-hidden="true">›</span>
+                  </div>
+                </button>
+                <div className="text-[11px] text-stone-500 font-semibold mt-0.5">
+                  Crunch Rating
+                </div>
                 <div
                   id="hero-crunch-bars"
                   className="flex gap-1 mt-1"
@@ -372,7 +410,7 @@ export function HeroShowcase({
                   {[1, 2, 3, 4, 5].map((level) => (
                     <span
                       key={level}
-                      className={`w-5 h-2 rounded-full ${
+                      className={`w-4 sm:w-5 h-2 rounded-full ${
                         level <= selectedFlavor.crunch ? 'bg-lays-red' : 'bg-stone-200'
                       }`}
                     />
@@ -383,7 +421,7 @@ export function HeroShowcase({
                 id="hero-add-btn"
                 type="button"
                 onClick={() => onAddFlavor(selectedFlavor.id)}
-                className="bg-lays-red hover:bg-lays-crimson text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow transition-all active:scale-95 cursor-pointer"
+                className="bg-lays-red hover:bg-lays-crimson text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2.5 rounded-xl shadow transition-all active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 + Add Bag (${selectedFlavor.price.toFixed(2)})
               </button>
