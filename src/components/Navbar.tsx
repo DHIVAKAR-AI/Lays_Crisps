@@ -30,12 +30,13 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
       {/* Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-amber-200 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-          {/* Brand Wordmark & Sunburst Badge */}
+          {/* Brand Logo */}
           <a href="#" className="flex items-center gap-2.5 group focus:outline-none">
-            <div className="relative flex items-center justify-center bg-lays-red text-lays-yellow font-display font-bold text-2xl sm:text-3xl px-4 py-1.5 rounded-2xl shadow-md border-2 border-lays-yellow transform -rotate-2 group-hover:rotate-0 transition-transform">
-              Lay&apos;s
-              <span className="ml-1 inline-block w-3 h-3 rounded-full bg-lays-yellow" />
-            </div>
+            <img
+              src="/lays-logo.png"
+              alt="Lay's"
+              className="h-11 sm:h-14 w-auto object-contain drop-shadow-sm group-hover:scale-105 transition-transform"
+            />
             <span className="hidden md:inline-block text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
               Snack Framework
             </span>

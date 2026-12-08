@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Lay's® — Smile That Crunch | Official Snack Framework",
   description:
     'Explore bold seasonings, classic sea-salt perfection, and hearty kettle-cooked waves. Filter flavors by vibe, inspect crunch & heat profiles, and pack your custom snack bundle.',
+  icons: {
+    icon: '/lays-logo.png',
+  },
 };
 
 export default function RootLayout({
