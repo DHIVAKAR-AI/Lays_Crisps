@@ -22,10 +22,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 3,
     size: '170g Bag',
     price: 4.29,
-    accentClass: 'from-sky-500 to-blue-600',
+    accentClass: 'from-blue-600 to-indigo-700',
     lightText: true,
     emoji: '✨',
     imageSrc: "/Lay's%20Pack/blue.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 150, totalFat: '9g', sodium: '180mg', carbs: '15g' },
   },
   {
     id: 'spanish-tomato-tango',
@@ -39,10 +40,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 2,
     size: '170g Bag',
     price: 4.09,
-    accentClass: 'from-red-400 to-rose-500',
+    accentClass: 'from-red-500 to-rose-600',
     lightText: true,
     emoji: '🍅',
     imageSrc: "/Lay's%20Pack/red.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 150, totalFat: '9g', sodium: '170mg', carbs: '16g' },
   },
   {
     id: 'sour-cream-onion',
@@ -56,9 +58,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 0,
     size: '184g Bag',
     price: 4.19,
-    accentClass: 'from-emerald-200 to-lime-300',
+    accentClass: 'from-emerald-500 to-green-600',
+    lightText: true,
     emoji: '🌿',
     imageSrc: "/Lay's%20Pack/green.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 160, totalFat: '10g', sodium: '160mg', carbs: '15g' },
   },
   {
     id: 'classic',
@@ -72,9 +76,10 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 0,
     size: '184g Bag',
     price: 3.99,
-    accentClass: 'from-yellow-300 to-amber-400',
+    accentClass: 'from-lays-yellow to-amber-400',
     emoji: '🥔',
     imageSrc: "/Lay's%20Pack/yellow.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 160, totalFat: '10g', sodium: '170mg', carbs: '15g' },
   },
   {
     id: 'hot-n-sweet-chilli',
@@ -88,10 +93,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 3,
     size: '170g Bag',
     price: 4.29,
-    accentClass: 'from-orange-400 to-red-500',
+    accentClass: 'from-orange-500 to-orange-600',
     lightText: true,
     emoji: '🌶️',
     imageSrc: "/Lay's%20Pack/orange.png",
+    nutrition: { servingSize: '28g (~14 chips)', calories: 150, totalFat: '9g', sodium: '175mg', carbs: '16g' },
   },
   {
     id: 'barbecue',
@@ -105,9 +111,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 1,
     size: '184g Bag',
     price: 4.19,
-    accentClass: 'from-orange-300 to-amber-500',
+    accentClass: 'from-amber-700 to-orange-800',
+    lightText: true,
     emoji: '🍖',
     imageSrc: "/Lay's%20Pack/bbq.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 150, totalFat: '9g', sodium: '150mg', carbs: '16g' },
   },
   {
     id: 'flamin-hot',
@@ -121,10 +129,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 4,
     size: '170g Bag',
     price: 4.29,
-    accentClass: 'from-red-500 to-rose-600',
+    accentClass: 'from-lays-red to-rose-700',
     lightText: true,
     emoji: '🌶️',
     imageSrc: "/Lay's%20Pack/flamin-hot.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 160, totalFat: '10g', sodium: '190mg', carbs: '15g' },
   },
   {
     id: 'cheddar-jalapeno',
@@ -141,6 +150,7 @@ export const FLAVORS_DATA: Flavor[] = [
     accentClass: 'from-amber-400 to-orange-500',
     emoji: '🧀',
     imageSrc: "/Lay's%20Pack/cheddar-jalapeno.png",
+    nutrition: { servingSize: '28g (~15 chips)', calories: 160, totalFat: '10g', sodium: '180mg', carbs: '15g' },
   },
   {
     id: 'kettle-jalapeno',
@@ -154,9 +164,11 @@ export const FLAVORS_DATA: Flavor[] = [
     spice: 3,
     size: '198g Bag',
     price: 4.59,
-    accentClass: 'from-yellow-400 to-orange-400',
+    accentClass: 'from-emerald-700 to-teal-800',
+    lightText: true,
     emoji: '🔥',
     imageSrc: "/Lay's%20Pack/kettle-jalapeno.png",
+    nutrition: { servingSize: '28g (~12 chips)', calories: 140, totalFat: '8g', sodium: '165mg', carbs: '16g' },
   },
 ];
 
@@ -270,6 +282,7 @@ export const PAIRINGS_DATA: PairingItem[] = [
     title: 'Classic + Chilled Onion',
     description: 'Cool, savory dip balances clean sea salt and delicate potato sweetness.',
     buttonLabel: '+ Add Classic Bag',
+    packSrc: "/Lay's%20Pack/yellow.png",
   },
   {
     flavorId: 'sour-cream-onion',
@@ -278,6 +291,7 @@ export const PAIRINGS_DATA: PairingItem[] = [
     title: 'Sour Cream & Onion + Lime',
     description: 'A squeeze of fresh lime brightens tangy chive and roasted onion notes.',
     buttonLabel: '+ Add Sour Cream & Onion',
+    packSrc: "/Lay's%20Pack/green.png",
   },
   {
     flavorId: 'flamin-hot',
@@ -286,6 +300,7 @@ export const PAIRINGS_DATA: PairingItem[] = [
     title: "Flamin' Hot + Warm Queso",
     description: 'Rich melted cheese rounds out fiery chili kick with creamy contrast.',
     buttonLabel: "+ Add Flamin' Hot Bag",
+    packSrc: "/Lay's%20Pack/flamin-hot.png",
   },
   {
     flavorId: 'kettle-jalapeno',
@@ -294,6 +309,7 @@ export const PAIRINGS_DATA: PairingItem[] = [
     title: 'Kettle Jalapeño + Guac',
     description: 'Thick kettle ridges scoop chunky guacamole and hold zippy pepper heat.',
     buttonLabel: '+ Add Kettle Jalapeño',
+    packSrc: "/Lay's%20Pack/kettle-jalapeno.png",
   },
 ];
 
